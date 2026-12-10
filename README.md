@@ -1,5 +1,27 @@
 # MacVideoCapture
 
+**macOS HDMI Capture & Live Preview | عرض مصادر الفيديو الخارجية على macOS**
+
+![MacVideoCapture — Architecture Diagram](docs/architecture.svg)
+
+## Architecture | البنية البرمجية
+
+يعرض المخطط أعلاه المسار الفعلي في المشروع: **مصدر فيديو HDMI** (مثل Mac mini أو جهاز ألعاب) → **جهاز التقاط فيديو خارجي** → **AVCaptureDevice** → **CaptureManager / AVCaptureSession** → **VideoPreviewView** على MacBook.
+
+**المكونات الأساسية:**
+- `App.swift` و`ContentView.swift`: واجهة SwiftUI وإظهار المعاينة ولوحات التحكم.
+- `CaptureManager.swift`: اكتشاف أجهزة الالتقاط واختيار المصدر وإدارة الجلسة وضبط الدقة ومعدل الإطارات.
+- `VideoPreviewView.swift`: عرض جلسة الفيديو المباشر.
+- `DevicePanel.swift` و`SettingsPanel.swift`: اختيار الجهاز وإعدادات الوضع التلقائي واليدوي.
+- `ControlButtons.swift` و`HelpPanel.swift` و`Language.swift`: عناصر الواجهة والمساعدة واللغة.
+
+**Data path:** HDMI source → compatible capture hardware → macOS video device → AVFoundation capture session → app preview.
+
+**Scope:** The source implements live preview for external capture devices recognized by macOS. Available resolution and frame rate depend on the connected device and format support. The diagram is architectural documentation, not a claim that every HDMI device or listed frame rate has been independently tested.
+
+---
+
+
 <div dir="rtl">
 
 ## عربي
